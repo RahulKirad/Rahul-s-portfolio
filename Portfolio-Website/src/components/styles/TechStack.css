@@ -1,0 +1,142 @@
+.techstack {
+  width: 100%;
+  position: relative;
+  height: var(--vh);
+  margin: auto;
+  margin-top: 60px;
+  overflow: hidden;
+}
+
+.techstack-header {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 56px;
+  pointer-events: none;
+}
+
+.techstack .techstack-header h2 {
+  position: static;
+  margin: 0;
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.techstack-mode-btn {
+  pointer-events: auto;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(20, 27, 42, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #e4ddff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.techstack-mode-btn:hover {
+  background: #7c5cfc;
+  border-color: #a78bfa;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.techstack-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.techstack.techstack-embedded {
+  height: 540px;
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.techstack.techstack-embedded:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.techstack-embedded-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(10, 12, 22, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(194, 164, 255, 0.35);
+  color: #f3efff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.techstack-embedded-hint.techstack-embedded-hint-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  .techstack-embedded-hint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.techstack-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accentColor);
+  box-shadow: 0 0 10px var(--accentColor);
+  animation: techHintPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes techHintPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .techstack.techstack-embedded {
+    height: 400px;
+  }
+  .techstack-embedded-hint {
+    font-size: 12px;
+    padding: 8px 14px;
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100% - 28px);
+  }
+}
