@@ -28,6 +28,13 @@ const SocialIcons = () => {
   }, []);
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    ) {
+      return;
+    }
+
     const social = document.getElementById("social") as HTMLElement | null;
     if (!social) return;
 
@@ -73,6 +80,7 @@ const SocialIcons = () => {
 
   return (
     <>
+      {/* Desktop side overlay (>= 900px) */}
       <div className="icons-section">
         <div className="social-icons" data-cursor="icons" id="social">
           <span>
@@ -118,6 +126,51 @@ const SocialIcons = () => {
           <span>
             <TbNotes />
           </span>
+        </button>
+      </div>
+
+      {showResume && <ResumeModal onClose={() => setShowResume(false)} />}
+    </>
+  );
+};
+
+export const MobileSocialBar = () => {
+  const [showResume, setShowResume] = useState(false);
+
+  return (
+    <>
+      <div className="mobile-social-bar" aria-label="Social links and resume">
+        <div className="mobile-social-links">
+          <a
+            href={personalInfo.linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedinIn />
+          </a>
+          <a
+            href={personalInfo.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+          >
+            <FaWhatsapp />
+          </a>
+          <a href={`mailto:${personalInfo.email}`} aria-label="Email">
+            <MdEmail />
+          </a>
+          <a href={personalInfo.phoneHref} aria-label="Phone">
+            <MdPhone />
+          </a>
+        </div>
+        <button
+          type="button"
+          className="mobile-resume-btn"
+          onClick={() => setShowResume(true)}
+        >
+          <TbNotes />
+          <span>RESUME</span>
         </button>
       </div>
 

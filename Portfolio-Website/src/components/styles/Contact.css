@@ -40,19 +40,28 @@
 .contact-box {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .contact-flex p {
   margin-top: 8px;
   margin-bottom: 20px;
   font-size: 16px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.contact-box a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 a.contact-social {
-  font-size: 22px;
+  font-size: clamp(18px, 2.2vw, 22px);
+  min-height: 44px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   padding: 10px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 a.contact-social:hover {
@@ -95,6 +104,7 @@ a.contact-social:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 11px 22px;
   border-radius: 999px;
   background: #7c5cfc;
@@ -148,11 +158,29 @@ a.contact-social:hover {
 }
 
 @media only screen and (max-width: 600px) {
+  .contact-section {
+    margin-top: 56px;
+    padding-bottom: 96px;
+  }
+  .contact-form {
+    padding: 18px;
+  }
   .contact-form-row {
     grid-template-columns: 1fr;
   }
   .contact-container {
-    width: calc(100% - 25px);
+    width: 100%;
     margin: auto;
+  }
+  .portfolio-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 44px;
+  }
+  .portfolio-footer h2 {
+    font-size: 16px;
+  }
+  .portfolio-footer h5 {
+    font-size: 14px;
   }
 }

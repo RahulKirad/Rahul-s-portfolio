@@ -5,7 +5,8 @@ import Contact from "./Contact";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
-import SocialIcons from "./SocialIcons";
+import PortfolioChatbot from "./PortfolioChatbot";
+import SocialIcons, { MobileSocialBar } from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import Skills from "./Skills";
@@ -48,11 +49,13 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <Cursor />
       <Navbar />
       <SocialIcons />
+      <PortfolioChatbot />
       {isDesktopView && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
             <Landing>{!isDesktopView && children}</Landing>
+            <MobileSocialBar />
             <About />
             <WhatIDo />
             <Career />

@@ -9,6 +9,7 @@ const WhatIDo = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
   const avatarRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const cardsRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
   const setRef = (el: HTMLDivElement | null, index: number) => {
@@ -91,6 +92,33 @@ const WhatIDo = () => {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      video.pause();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="whatIDO" ref={sectionRef}>
       <div className="what-box what-title-box" ref={titleRef}>
@@ -103,11 +131,17 @@ const WhatIDo = () => {
       </div>
       <div className="what-avatar-box" ref={avatarRef}>
         <div className="what-avatar-glow" aria-hidden="true" />
-        <img
-          src="/images/what-i-do-avatar.png"
-          alt="Rahul Kirad 3D avatar holding a laptop"
-          className="what-avatar-img"
-          loading="lazy"
+        <video
+          ref={videoRef}
+          src="/videos/what-i-do.mp4"
+          poster="/videos/what-i-do-poster.webp"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="what-avatar-video"
+          aria-label="Rahul Kirad typing on a laptop"
         />
       </div>
       <div className="what-box what-cards-box" ref={cardsRef}>

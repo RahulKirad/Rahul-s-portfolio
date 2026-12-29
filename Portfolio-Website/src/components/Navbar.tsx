@@ -1,59 +1,79 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { MdClose, MdMenu } from "react-icons/md";
+import HoverLinks from "./HoverLinks";
 import { personalInfo } from "../data/portfolioData";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+export let smoother: ScrollSmoother | undefined;
+
+const NAV_ITEMS = [
+  { href: "#about", label: "ABOUT" },
+  { href: "#experience", label: "EXPERIENCE" },
+  { href: "#work", label: "PROJECTS" },
+  { href: "#skills", label: "SKILLS" },
+  { href: "#contact", label: "CONTACT" },
+];
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.2,
-      speed: 1.3,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    const isTouch =
+      ScrollTrigger.isTouch ||
+      window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-    smoother.scrollTop(0);
-    smoother.paused(false);
+    if (!isTouch && window.innerWidth > 1024) {
+      smoother = ScrollSmoother.create({
+        wrapper: "#smooth-wrapper",
+        content: "#smooth-content",
+        smooth: 1.2,
+        speed: 1.3,
+        effects: true,
+        autoResize: true,
+        ignoreMobileResize: true,
+      });
 
-    const links = document.querySelectorAll(".header ul a");
-    const cleanups: (() => void)[] = [];
-    links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      const onClick = (e: MouseEvent) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const section = element.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      };
-      element.addEventListener("click", onClick);
-      cleanups.push(() => element.removeEventListener("click", onClick));
-    });
+      smoother.scrollTop(0);
+      smoother.paused(false);
+    } else {
+      smoother = undefined;
+    }
 
     const onResize = () => {
-      ScrollSmoother.refresh(true);
+      if (window.innerWidth >= 900) {
+        setMenuOpen(false);
+      }
+      if (smoother) {
+        ScrollSmoother.refresh(true);
+      }
     };
     window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
-      cleanups.forEach((fn) => fn());
       window.removeEventListener("resize", onResize);
       smoother?.kill();
+      smoother = undefined;
     };
   }, []);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    section: string
+  ) => {
+    setMenuOpen(false);
+    if (smoother && window.innerWidth > 1024) {
+      e.preventDefault();
+      smoother.scrollTo(section, true, "top top");
+    }
+  };
+
   return (
     <>
-      <div className="header">
+      <header className={`header ${menuOpen ? "header-menu-open" : ""}`}>
         <a href="/#" className="navbar-title" data-cursor="disable">
           {personalInfo.shortName}
         </a>
@@ -64,38 +84,38 @@ const Navbar = () => {
         >
           {personalInfo.email}
         </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#experience" href="#experience">
-              <HoverLinks text="EXPERIENCE" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="PROJECTS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#skills" href="#skills">
-              <HoverLinks text="SKILLS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
+        <button
+          type="button"
+          className="navbar-hamburger"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          data-cursor="disable"
+        >
+          {menuOpen ? <MdClose /> : <MdMenu />}
+        </button>
+
+        <nav className={`navbar-nav ${menuOpen ? "is-open" : ""}`} aria-label="Primary">
+          <ul>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a
+                  data-href={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                >
+                  <HoverLinks text={item.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <div className="landing-circle1" aria-hidden="true"></div>
+      <div className="landing-circle2" aria-hidden="true"></div>
+      <div className="nav-fade" aria-hidden="true"></div>
     </>
   );
 };

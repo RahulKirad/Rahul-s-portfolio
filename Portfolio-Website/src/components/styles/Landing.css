@@ -3,7 +3,14 @@
   max-width: 100%;
   margin: auto;
   position: relative;
-  height: var(--vh);
+  min-height: var(--vh);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 16px 80px;
+  box-sizing: border-box;
   overflow: hidden;
   background: linear-gradient(180deg,
       transparent 58%,
@@ -33,11 +40,7 @@
 }
 
 .landing-container {
-  width: var(--cWidth);
-  margin: auto;
-  height: 100%;
-  position: relative;
-  max-width: var(--cMaxWidth);
+  display: contents;
 }
 
 .landing-circle1 {
@@ -201,16 +204,21 @@
 }
 
 .landing-intro {
-  position: absolute;
+  display: contents;
+}
+
+.landing-intro-heading {
+  order: 1;
+  position: relative;
   z-index: 9;
-  top: 12%;
-  left: 0;
+  text-align: center;
+  width: 100%;
 }
 
 .landing-intro h2 {
-  margin: 0;
+  margin: 0 0 4px 0;
   color: var(--accentColor);
-  font-size: 22px;
+  font-size: clamp(16px, 4vw, 24px);
   font-weight: 300;
   letter-spacing: 2px;
 }
@@ -218,8 +226,8 @@
 .landing-intro h1 {
   margin: 0;
   letter-spacing: -1px;
-  font-size: 36px;
-  line-height: 36px;
+  font-size: clamp(32px, 9.5vw, 54px);
+  line-height: 1.02;
   font-weight: 800;
   font-family: "Syne", "Geist", sans-serif;
   text-transform: uppercase;
@@ -286,9 +294,13 @@
 }
 
 .landing-intro-bio {
-  margin: 16px 0 0 0;
-  max-width: 280px;
-  font-size: 13px;
+  order: 4;
+  position: relative;
+  z-index: 9;
+  margin: 12px auto 0;
+  max-width: 460px;
+  text-align: center;
+  font-size: 14px;
   line-height: 1.6;
   font-weight: 300;
   color: #a6adbe;
@@ -300,16 +312,18 @@
 } */
 
 .landing-info {
-  position: absolute;
-  right: 50%;
-  transform: translateX(50%);
-  bottom: 64px;
-  top: inherit;
+  order: 2;
+  position: relative;
   z-index: 9;
+  margin-top: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .landing-info h3 {
-  font-size: 22px;
+  font-size: clamp(16px, 4vw, 24px);
   letter-spacing: 2px;
   font-weight: 300;
   color: var(--accentColor);
@@ -318,17 +332,18 @@
 
 .landing-info h2 {
   margin: 0;
-  margin-top: -20px;
-  margin-left: 20px;
+  margin-top: -12px;
+  margin-left: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: clamp(24px, 7vw, 44px);
+  line-height: 1.15;
   position: relative;
   display: flex;
+  justify-content: center;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 
 .landing-h2-info-1 {
@@ -338,13 +353,13 @@
 
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: 42px;
-  width: 120%;
+  font-size: clamp(28px, 8vw, 52px);
+  width: auto;
   margin: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
   position: relative;
-  margin-left: -5px;
+  margin-left: 0;
   -webkit-mask-image: linear-gradient(180deg,
       #000 0%,
       rgba(0, 0, 0, 0.75) 45%,
@@ -421,6 +436,22 @@ h2.landing-info-h2 {
 }
 
 @media screen and (min-width: 1025px) {
+  .landing-section {
+    display: block;
+    padding: 0;
+    height: var(--vh);
+    min-height: 640px;
+  }
+
+  .landing-container {
+    display: block;
+    width: var(--cWidth);
+    margin: auto;
+    height: 100%;
+    position: relative;
+    max-width: var(--cMaxWidth);
+  }
+
   .character-model {
     height: 100vh;
     bottom: 0;
@@ -434,10 +465,17 @@ h2.landing-info-h2 {
   }
 
   .landing-intro {
+    display: block;
+    position: absolute;
+    z-index: 9;
     top: 50%;
     left: 2%;
     right: auto;
     transform: translate(0%, -50%);
+  }
+
+  .landing-intro-heading {
+    text-align: left;
   }
 
   .landing-intro h1 {
@@ -445,7 +483,16 @@ h2.landing-info-h2 {
     line-height: 58px;
   }
 
+  .landing-intro-bio {
+    text-align: left;
+    max-width: 280px;
+    margin: 16px 0 0 0;
+  }
+
   .landing-info {
+    display: block;
+    position: absolute;
+    margin-top: 0;
     bottom: auto;
     top: 51%;
     z-index: 9;
@@ -453,6 +500,17 @@ h2.landing-info-h2 {
     transform: translate(0%, -50%);
     right: auto;
     left: calc(50% + 225px);
+  }
+
+  .landing-info h2 {
+    margin-top: -20px;
+    margin-left: 20px;
+    justify-content: flex-start;
+  }
+
+  h2.landing-info-h2 {
+    width: 120%;
+    margin-left: -5px;
   }
 }
 

@@ -191,13 +191,19 @@ const TICKER_ITEMS = [
 ];
 
 const Skills = () => {
-  const [viewMode, setViewMode] = useState<"bubbles" | "matrix">("bubbles");
+  const [viewMode, setViewMode] = useState<"bubbles" | "matrix">(() => {
+    if (typeof window === "undefined") return "bubbles";
+    const isMobileOrTouch =
+      window.innerWidth <= 768 ||
+      window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    return isMobileOrTouch ? "matrix" : "bubbles";
+  });
   const [shouldLoadBubbles, setShouldLoadBubbles] = useState(false);
   const [activeDomain, setActiveDomain] = useState<string>("ALL");
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (shouldLoadBubbles) return;
+    if (shouldLoadBubbles || viewMode !== "bubbles") return;
     const el = sectionRef.current;
     if (!el) return;
 
@@ -213,7 +219,7 @@ const Skills = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [shouldLoadBubbles]);
+  }, [shouldLoadBubbles, viewMode]);
 
   const totalSkills = skillCategories.reduce(
     (sum, cat) => sum + cat.skills.length,
@@ -226,6 +232,12 @@ const Skills = () => {
       : skillCategories.filter((cat) => cat.title === activeDomain);
 
   const handleCardMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);

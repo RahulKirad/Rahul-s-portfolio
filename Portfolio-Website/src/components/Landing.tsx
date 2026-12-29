@@ -1,5 +1,6 @@
 import { PropsWithChildren, useEffect, useRef, useState } from "react";
 import { personalInfo } from "../data/portfolioData";
+import CharacterHero from "./CharacterHero";
 import "./styles/Landing.css";
 
 const FIRST_NAME = personalInfo.firstName;
@@ -14,6 +15,7 @@ const CHAR_THRESHOLDS = [
 ];
 
 const Landing = ({ children }: PropsWithChildren) => {
+  const heroRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [typedCount, setTypedCount] = useState<number>(() =>
     typeof window !== "undefined" &&
@@ -23,25 +25,6 @@ const Landing = ({ children }: PropsWithChildren) => {
   );
 
   const isComplete = typedCount >= TOTAL_CHARS;
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (isComplete) return;
@@ -134,18 +117,8 @@ const Landing = ({ children }: PropsWithChildren) => {
 
   return (
     <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-video">
-          <video
-            ref={videoRef}
-            src="/videos/man-typing-banner.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-          />
-        </div>
+      <div className="landing-section" id="landingDiv" ref={heroRef}>
+        <CharacterHero heroRef={heroRef} videoRef={videoRef} />
         <div className="landing-container">
           <div className="landing-intro">
             <h2>Hello! I'm</h2>

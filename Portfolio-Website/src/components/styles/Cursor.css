@@ -33,3 +33,8 @@
     --size: 0px;
   }
 }
+@media (hover: none), (pointer: coarse) {
+  .cursor-main {
+    display: none !important;
+  }
+}
